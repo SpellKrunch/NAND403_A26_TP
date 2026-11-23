@@ -1,14 +1,14 @@
 from PySide6.QtWidgets import (QWidget, QPushButton, 
                                QVBoxLayout, QHBoxLayout, 
-                               QLabel,QSpinBox,QGroupBox)
+                               QLabel,QDoubleSpinBox,QGroupBox,
+                               QSpinBox)
+from PySide6.QtCore import Qt
+import maya.OpenMayaUI as omui
+from shiboken6 import wrapInstance
 
-
-#import maya.OpenMayaUI as omui
-#from shiboken6 import wrapInstance
-
-#def maya_main_window():
-    #pointer = omui.MQtUtil.mainwindow()
-    #return wrapInstance(int(pointer),QWidget)
+def maya_main_window():
+    pointer = omui.MQtUtil.mainWindow()
+    return wrapInstance(int(pointer),QWidget)
 
 
 import importlib
@@ -19,9 +19,10 @@ class RadiusGenerator(QWidget):
 
     # defining the construction function 
     def __init__(self):
-        super().__init__()
+        super().__init__(maya_main_window())
+        self.setWindowFlag(Qt.Window)
         self.setWindowTitle("Radius Geometry Generator")
-        self.setFixedWidth(300)
+        self.setFixedWidth(280)
         self.setFixedHeight(500)
         self.build_ui()
 
@@ -32,6 +33,9 @@ class RadiusGenerator(QWidget):
         # creating the main layout
         main_layout = QVBoxLayout(self)
 
+
+        description_label_1 = QLabel("First select your center objcet and then select the object than will be copied")
+
         # ------------ RADIUS FROM POINTS -------------
 
         # creating the group and giving it its layouts 
@@ -41,7 +45,7 @@ class RadiusGenerator(QWidget):
 
         # creating all the value gathering widgets 
         radius_value_label = QLabel("Radius (cm) :")
-        radius_value = QSpinBox()
+        radius_value = QDoubleSpinBox()
         radius_value.setRange(1,999)
 
         # adding all widgets to the layouts of the group 
@@ -74,7 +78,7 @@ class RadiusGenerator(QWidget):
 
         # creating all the value gathering widgets 
         size_obj_label = QLabel("Size (cm³) :")
-        size_obj_value = QSpinBox()
+        size_obj_value = QDoubleSpinBox()
         size_obj_value.setRange(1,999)
 
         # adding all widgets to the layouts of the group 
@@ -108,7 +112,7 @@ class RadiusGenerator(QWidget):
 
         # creating all the value gathering widgets 
         distance_value_label = QLabel("Distance (cm) :")
-        distance_value = QSpinBox()
+        distance_value = QDoubleSpinBox()
         distance_value.setRange(1,999)
 
         # adding all widgets to the layouts of the group 
@@ -127,6 +131,7 @@ class RadiusGenerator(QWidget):
 
         
         # add all groups to the main layout 
+        main_layout.addWidget(description_label_1)
         main_layout.addWidget(radius_value_group)
         main_layout.addWidget(nmb_obj_group)
         main_layout.addWidget(size_obj_group)
