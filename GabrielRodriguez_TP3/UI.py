@@ -208,3 +208,4 @@ class RandomAnimator(QWidget):
         main_layout.addWidget(rotate_parameters_group)
         main_layout.addWidget(scale_parameters_group)
         main_layout.addWidget(create_button)
+# correction
